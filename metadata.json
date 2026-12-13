@@ -1,6 +1,6 @@
 {
-  "name": "Fit Planner",
-  "description": "Synchronized fitness, strength tracking, nutrition, walking, recovery, and AI coaching companion for Android 16 and Web.",
+  "name": "Body Garage",
+  "description": "Complete fitness and body-transformation platform with advanced workout tracking, 8 transformation programs, 11-muscle analytics, Nepal nutrition planner, 3D physique preview, and Android 16 native companion.",
   "requestFramePermissions": ["geolocation"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { EXERCISES } from '../data/exercises.ts';
 import { TRANSFORMATION_PROGRAMS } from '../data/aestheticProgram.ts';
+import { localSqlDb } from '../db/localSqlDb.ts';
 import {
   calculateAssessmentRecommendations,
   calculateSafeCalorieTarget,
@@ -108,6 +109,18 @@ export function useFitPlannerStore() {
   useEffect(() => {
     try {
       localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      localSqlDb.transaction((db) => {
+        db.insert('User_Profile', 'user_main', state.profile);
+        db.insert('Fitness_Goals', 'goal_main', { goal: state.profile.goal, targetWeightKg: state.profile.targetWeightKg });
+        state.workouts.forEach((w) => db.insert('Workout_History', w.id, w));
+        state.customRoutines.forEach((r) => db.insert('Workout_Programs', r.id, r));
+        state.nutrition.forEach((n) => db.insert('Nutrition_Logs', n.id, n));
+        state.weightHistory.forEach((wt) => db.insert('Weight_History', wt.id, wt));
+        state.bodyMeasurements.forEach((bm) => db.insert('Body_Measurements', bm.id, bm));
+        state.waterLogs.forEach((wl) => db.insert('Water_Tracking', wl.date, wl));
+        state.recoveryLogs.forEach((rl) => db.insert('Recovery_Tracking', rl.date, rl));
+        db.insert('App_Settings', 'settings_main', { theme: state.profile.theme, unitSystem: state.profile.unitSystem });
+      });
     } catch {
       // Ignore quota edge cases
     }
@@ -589,29 +602,44 @@ export function useFitPlannerStore() {
   );
 
   const exportBackupJson = useCallback(() => {
-    const payload = {
-      exportedAt: new Date().toISOString(),
-      app: 'Fit Planner',
-      version: 2,
-      state,
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const rawSqlBackup = localSqlDb.exportBackupJson();
+    const blob = new Blob([rawSqlBackup], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `fit-planner-backup-${getLocalDateStr(0)}.json`;
+    a.download = `body-garage-local-sql-backup-${getLocalDateStr(0)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-  }, [state]);
+  }, []);
 
   const importBackupJson = useCallback(
     (rawJson: string) => {
-      const parsed = JSON.parse(rawJson) as { state?: FitPlannerState } & Partial<FitPlannerState>;
-      const imported = parsed.state ?? (parsed as FitPlannerState);
-      if (!imported?.profile || !Array.isArray(imported.workouts)) {
-        throw new Error('Invalid Fit Planner backup format.');
+      try {
+        localSqlDb.importBackupJson(rawJson);
+        const profile = localSqlDb.selectById('User_Profile', 'user_main') as any;
+        const workouts = localSqlDb.selectAll('Workout_History') as any[];
+        const customRoutines = localSqlDb.selectAll('Workout_Programs') as any[];
+        const nutrition = localSqlDb.selectAll('Nutrition_Logs') as any[];
+        const weightHistory = localSqlDb.selectAll('Weight_History') as any[];
+        const bodyMeasurements = localSqlDb.selectAll('Body_Measurements') as any[];
+        const waterLogs = localSqlDb.selectAll('Water_Tracking') as any[];
+        const recoveryLogs = localSqlDb.selectAll('Recovery_Tracking') as any[];
+
+        const importedState: Partial<FitPlannerState> = {
+          profile: profile ? profile : undefined,
+          workouts: workouts.length > 0 ? workouts : undefined,
+          customRoutines: customRoutines.length > 0 ? customRoutines : undefined,
+          nutrition: nutrition.length > 0 ? nutrition : undefined,
+          weightHistory: weightHistory.length > 0 ? weightHistory : undefined,
+          bodyMeasurements: bodyMeasurements.length > 0 ? bodyMeasurements : undefined,
+          waterLogs: waterLogs.length > 0 ? waterLogs : undefined,
+          recoveryLogs: recoveryLogs.length > 0 ? recoveryLogs : undefined,
+        };
+
+        mutateState(() => hydrateState(importedState));
+      } catch {
+        throw new Error('Invalid local SQL database backup file.');
       }
-      mutateState(() => hydrateState(imported));
     },
     [mutateState]
   );

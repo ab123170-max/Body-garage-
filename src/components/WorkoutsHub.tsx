@@ -40,6 +40,9 @@ import {
 } from '../shared/types.ts';
 import type { useFitPlannerStore } from '../hooks/useFitPlannerStore.ts';
 import { StickmanAnimator } from './StickmanAnimator.tsx';
+import { TreadmillSimulator } from './TreadmillSimulator.tsx';
+import { TrainerSystemHub } from './TrainerSystemHub.tsx';
+import { playWorkoutCompleteSound } from '../shared/audio.ts';
 
 type Store = ReturnType<typeof useFitPlannerStore>;
 
@@ -48,7 +51,7 @@ interface WorkoutsHubProps {
   initialSubTab?: string;
 }
 
-type WorkoutsSubTab = 'program' | 'library' | 'active' | 'coach' | 'history';
+type WorkoutsSubTab = 'program' | 'library' | 'treadmill' | 'trainer' | 'active' | 'coach' | 'history';
 
 function playBeep() {
   try {
@@ -87,6 +90,8 @@ export const WorkoutsHub: React.FC<WorkoutsHubProps> = ({ store, initialSubTab }
     if (
       val === 'program' ||
       val === 'library' ||
+      val === 'treadmill' ||
+      val === 'trainer' ||
       val === 'active' ||
       val === 'coach' ||
       val === 'history'
@@ -486,6 +491,7 @@ export const WorkoutsHub: React.FC<WorkoutsHubProps> = ({ store, initialSubTab }
     setRestRemainingSec(0);
     setLoggedExercises([]);
     setElapsedSeconds(0);
+    playWorkoutCompleteSound();
     setSessionFeedback(
       `Workout saved · ${totalVolumeKg.toLocaleString()} kg volume · ~${estCalories} est. kcal · Progression engine updated`
     );
@@ -589,6 +595,8 @@ export const WorkoutsHub: React.FC<WorkoutsHubProps> = ({ store, initialSubTab }
           {[
             { id: 'program', label: 'Aesthetic Program' },
             { id: 'library', label: 'Exercise Library (23)' },
+            { id: 'treadmill', label: 'Treadmill & Incline' },
+            { id: 'trainer', label: 'Pro Trainers' },
             {
               id: 'active',
               label: sessionRunning ? `Active (${fmtClock(elapsedSeconds)})` : 'Live Tracker',
@@ -714,6 +722,12 @@ export const WorkoutsHub: React.FC<WorkoutsHubProps> = ({ store, initialSubTab }
           </div>
         </form>
       )}
+
+      {/* TREADMILL SIMULATOR TAB */}
+      {subTab === 'treadmill' && <TreadmillSimulator store={store} />}
+
+      {/* PRO TRAINER SYSTEM TAB */}
+      {subTab === 'trainer' && <TrainerSystemHub store={store} />}
 
       {/* TAB 1: 8 TRANSFORMATION PROGRAMS, 8 ADAPTIVE STAGES & 7-DAY WEEKLY PROGRAM */}
       {subTab === 'program' && (

@@ -11,8 +11,10 @@ import {
   Smartphone,
   Sun,
   Upload,
+  Volume2,
 } from 'lucide-react';
 import { TRANSFORMATION_PROGRAMS } from '../data/aestheticProgram.ts';
+import { SoundSettingsModal } from './SoundSettingsModal.tsx';
 import {
   type DesiredPhysique,
   type DietaryApproach,
@@ -116,6 +118,8 @@ export const ProfileHub: React.FC<ProfileHubProps> = ({ store, onOpenWizard }) =
     importBackupJson,
   } = store;
 
+  const isNe = state.profile.assessment.language === 'ne';
+
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -125,6 +129,7 @@ export const ProfileHub: React.FC<ProfileHubProps> = ({ store, onOpenWizard }) =
   const [importFeedback, setImportFeedback] = useState<string | null>(null);
   const [notifFeedback, setNotifFeedback] = useState<string | null>(null);
   const [assessmentSavedMsg, setAssessmentSavedMsg] = useState<string | null>(null);
+  const [showSoundModal, setShowSoundModal] = useState<boolean>(false);
 
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -783,8 +788,29 @@ export const ProfileHub: React.FC<ProfileHubProps> = ({ store, onOpenWizard }) =
           )}
         </div>
 
-        {/* Notifications + Android 16 Companion */}
+        {/* Smart Sound & Audio Settings Card */}
         <div className="lg:col-span-6 space-y-6">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100 inline-flex items-center gap-2">
+                <Volume2 className="w-4 h-4 text-emerald-600" />
+                {isNe ? 'स्मार्ट साउन्ड र अडियो' : 'Smart Sound & Audio Feedback'}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setShowSoundModal(true)}
+                className="min-h-[36px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-sm"
+              >
+                {isNe ? 'साउन्ड कन्फिगर गर्नुहोस्' : 'Configure Audio'}
+              </button>
+            </div>
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              {isNe
+                ? 'व्यक्तिगत ट्रेनर भ्वाइस, कसरत साउन्ड इफेक्ट्स, रेस्ट टाइमर काउन्टडाउन र भोल्युम नियन्त्रण गर्नुहोस्।'
+                : 'Customize personal trainer voice announcements, workout chimes, rest period countdowns, and volume.'}
+            </p>
+          </div>
+
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100 inline-flex items-center gap-2">
@@ -918,6 +944,10 @@ export const ProfileHub: React.FC<ProfileHubProps> = ({ store, onOpenWizard }) =
           })}
         </div>
       </div>
+
+      {showSoundModal && (
+        <SoundSettingsModal onClose={() => setShowSoundModal(false)} isNe={isNe} />
+      )}
     </div>
   );
 };

@@ -43,7 +43,7 @@ export default function App() {
             onClick={() => navigate('home')}
             className="text-lg font-bold font-display tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0"
           >
-            Fit Planner
+            Body Garage
           </button>
 
           {/* Zone 2: 4 Clean Single-Line Nav Links (Desktop) */}
