@@ -1,0 +1,6 @@
+{
+  "name": "Fit Planner",
+  "description": "Synchronized fitness, strength tracking, nutrition, walking, recovery, and AI coaching companion for Android 16 and Web.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

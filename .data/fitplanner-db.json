@@ -1,0 +1,113 @@
+{
+  "accounts": {
+    "verify_1797141462684@fitplanner.test": {
+      "id": "usr_13d545b5-afd4-468c-93d7-fd45f3d17405",
+      "email": "verify_1797141462684@fitplanner.test",
+      "name": "Aarav Test",
+      "passwordHash": "9dd2a668b6e9f58980e80f81c287241b7cfef766056d9d3f68138bd57e7b79b1f10c03ae546d55d4a41c3e7ff41351929a7cec77136055058bea5a3f1eca3935",
+      "salt": "46fa133d364f21c7317ff3236d1a473f",
+      "state": {
+        "profile": {
+          "id": "usr_13d545b5-afd4-468c-93d7-fd45f3d17405",
+          "email": "verify_1797141462684@fitplanner.test",
+          "name": "Aarav Test",
+          "age": 25,
+          "sex": "male",
+          "heightCm": 175,
+          "startingWeightKg": 76,
+          "currentWeightKg": 73.2,
+          "targetWeightKg": 71,
+          "bodyFatSource": "none",
+          "activityLevel": "moderate",
+          "goal": "Aesthetic Transformation",
+          "weeklyWeightDeltaKg": -0.35,
+          "dailyCalorieTarget": 2450,
+          "dailyProteinTargetG": 150,
+          "dailyCarbsTargetG": 260,
+          "dailyFatTargetG": 70,
+          "dailyFiberTargetG": 34,
+          "dailyStepGoal": 9500,
+          "dailyWaterMlGoal": 3200,
+          "dailySleepHoursGoal": 8,
+          "unitSystem": "metric",
+          "theme": "light",
+          "updatedAt": "2026-12-13T05:57:42.789Z",
+          "assessment": {
+            "trainingExperience": "Intermediate",
+            "availableEquipment": [
+              "Barbell",
+              "Dumbbells"
+            ],
+            "foodPreferences": "Dal Bhat",
+            "dietaryApproach": "high_protein_veg",
+            "dietaryRestrictions": "None",
+            "foodAllergies": "None",
+            "workoutDaysPerWeek": 6,
+            "injuriesOrLimitations": "None",
+            "waistCm": 81.5,
+            "hipCm": 95,
+            "desiredPhysique": "V-Taper Aesthetic",
+            "selectedProgramId": "aesthetic_physique",
+            "language": "en",
+            "onboardingCompleted": true,
+            "currentTransformationStage": 5,
+            "programStartDate": "2025-01-01",
+            "estimatedTimelineWeeks": 24,
+            "updatedAt": "2026-12-13T05:57:42.684Z"
+          }
+        },
+        "workouts": [],
+        "customRoutines": [],
+        "nutrition": [],
+        "favoriteMeals": [],
+        "waterLogs": [],
+        "weightHistory": [],
+        "bodyMeasurements": [
+          {
+            "id": "bm1",
+            "date": "2025-02-01",
+            "weightKg": 73.2,
+            "waistCm": 81.5,
+            "hipCm": 95,
+            "chestCm": 101,
+            "shoulderCm": 116,
+            "armCm": 36,
+            "thighCm": 56,
+            "bodyFatMethod": "none",
+            "updatedAt": "2026-12-13T05:57:42.684Z"
+          }
+        ],
+        "progressPhotos": [],
+        "walkingSessions": [],
+        "recoveryLogs": [],
+        "healthConnect": {
+          "steps": true,
+          "exerciseSessions": true,
+          "distance": true,
+          "activeCalories": true,
+          "heartRate": false,
+          "sleep": true,
+          "weight": true,
+          "height": true,
+          "activityIntensity": true
+        },
+        "notifications": {
+          "workoutReminders": true,
+          "workoutTime": "17:30",
+          "waterReminders": true,
+          "waterIntervalHours": 2,
+          "mealReminders": true,
+          "walkingGoalAlerts": true,
+          "restDayReminders": true,
+          "weightCheckInReminders": true,
+          "streakProtection": true,
+          "quietHoursStart": "22:30",
+          "quietHoursEnd": "06:30",
+          "updatedAt": "2026-12-13T05:57:42.684Z"
+        },
+        "lastSyncedAt": "2026-12-13T05:57:42.883Z"
+      },
+      "createdAt": "2026-12-13T05:57:42.789Z"
+    }
+  }
+}
